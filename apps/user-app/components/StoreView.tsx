@@ -121,12 +121,6 @@ export function StoreView({ initialBalance }: { initialBalance: number }) {
                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-500">
                   {p.description}
                 </p>
-
-                <div className="mt-3 flex items-center gap-1.5 text-xs text-ink-500">
-                  <span className="font-bold text-ink-900">★ {p.rating}</span>
-                  <span className="text-line">•</span>
-                  <span>({p.reviews.toLocaleString()} reviews)</span>
-                </div>
               </div>
 
               <div className="mt-5 flex items-end justify-between border-t border-line pt-4">

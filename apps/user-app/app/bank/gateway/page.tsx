@@ -4,50 +4,6 @@ import { useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { payTransaction, failTransaction } from "../../lib/actions/mockBank";
 
-type BankTheme = {
-    name: string;
-    primaryColor: string;
-    accentColor: string;
-    logoBg: string;
-    bankShort: string;
-    portalName: string;
-};
-
-const BANK_THEMES: Record<string, BankTheme> = {
-    "HDFC Bank": {
-        name: "HDFC Bank",
-        primaryColor: "bg-[#004c8f]",
-        accentColor: "text-[#004c8f]",
-        logoBg: "bg-[#004c8f]",
-        bankShort: "HDFC",
-        portalName: "HDFC NetBanking Direct Pay"
-    },
-    "Axis Bank": {
-        name: "Axis Bank",
-        primaryColor: "bg-[#97144d]",
-        accentColor: "text-[#97144d]",
-        logoBg: "bg-[#97144d]",
-        bankShort: "AXIS",
-        portalName: "Axis Bank Internet Banking"
-    },
-    "State Bank of India": {
-        name: "State Bank of India",
-        primaryColor: "bg-[#280071]",
-        accentColor: "text-[#280071]",
-        logoBg: "bg-[#280071]",
-        bankShort: "SBI",
-        portalName: "State Bank Anywhere NetBanking"
-    },
-    "ICICI Bank": {
-        name: "ICICI Bank",
-        primaryColor: "bg-[#b02a30]",
-        accentColor: "text-[#b02a30]",
-        logoBg: "bg-[#b02a30]",
-        bankShort: "ICICI",
-        portalName: "ICICI Bank e-Payments Gateway"
-    }
-};
-
 function BankGatewayContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
@@ -57,7 +13,12 @@ function BankGatewayContent() {
     const amountStr = searchParams.get("amount") || "500";
     const amount = Number(amountStr);
 
-    const theme = BANK_THEMES[provider] || BANK_THEMES["HDFC Bank"]!;
+    const theme = {
+        name: "Demo Bank",
+        primaryColor: "bg-slate-900",
+        bankShort: "DB",
+        portalName: `Test payment for ${provider}`
+    };
 
     const [otp, setOtp] = useState("123456");
     const [status, setStatus] = useState<"ready" | "processing" | "success" | "cancelled">("ready");
@@ -145,7 +106,7 @@ function BankGatewayContent() {
                         <div className="py-12 flex flex-col items-center justify-center text-center">
                             <div className="relative h-16 w-16 mb-4">
                                 <div className="absolute inset-0 rounded-full border-4 border-slate-200" />
-                                <div className="absolute inset-0 rounded-full border-4 border-[#002970] border-t-transparent animate-spin" />
+                                <div className="absolute inset-0 rounded-full border-4 border-[#0f172a] border-t-transparent animate-spin" />
                             </div>
                             <h3 className="text-lg font-bold text-slate-800">Authorizing Payment...</h3>
                             <p className="text-xs text-slate-500 mt-1">
@@ -187,7 +148,7 @@ function BankGatewayContent() {
                                 </div>
                                 <div className="flex justify-between items-center py-1 border-t border-slate-200/60 mt-1.5 pt-1.5">
                                     <span className="text-sm font-bold text-slate-800">Deposit Amount</span>
-                                    <span className="text-xl font-extrabold text-[#002970]">
+                                    <span className="text-xl font-extrabold text-[#0f172a]">
                                         ₹ {amount.toLocaleString("en-IN")}
                                     </span>
                                 </div>
@@ -203,7 +164,7 @@ function BankGatewayContent() {
                                         <button
                                             type="button"
                                             onClick={() => setOtp("123456")}
-                                            className="text-[11px] font-semibold text-[#004c8f] hover:underline"
+                                            className="text-[11px] font-semibold text-[#0f172a] hover:underline"
                                         >
                                             Auto-Fill Demo OTP
                                         </button>
@@ -215,7 +176,7 @@ function BankGatewayContent() {
                                             value={otp}
                                             onChange={(e) => setOtp(e.target.value)}
                                             placeholder="Enter 6-digit OTP"
-                                            className="w-full tracking-widest text-center text-lg font-mono font-bold py-2.5 px-3 rounded-xl border-2 border-slate-300 focus:border-[#004c8f] focus:outline-none transition"
+                                            className="w-full tracking-widest text-center text-lg font-mono font-bold py-2.5 px-3 rounded-xl border-2 border-slate-300 focus:border-[#0f172a] focus:outline-none transition"
                                         />
                                     </div>
                                     <p className="text-[11px] text-slate-500 mt-1.5 flex items-center justify-between">
