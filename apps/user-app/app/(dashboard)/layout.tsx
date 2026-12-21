@@ -1,5 +1,4 @@
 import { Toaster } from "sonner";
-import { SidebarItem } from "../../components/SidebarItem";
 import { MobileNavItem } from "../../components/MobileNavItem";
 
 export default function Layout({
@@ -8,24 +7,9 @@ export default function Layout({
   children: React.ReactNode;
 }): JSX.Element {
   return (
-    <div className="flex min-h-screen bg-[#f5f9fc]">
+    <div className="min-h-screen">
         <Toaster position="bottom-right" richColors />
-        {/* Desktop Sidebar */}
-        <aside className="hidden md:block w-64 shrink-0 bg-white border-r border-slate-200 pt-8 shadow-sm">
-            <div className="px-6 pb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Menu
-            </div>
-            <div>
-                <SidebarItem href={"/dashboard"} icon={<HomeIcon />} title="Home" />
-                <SidebarItem href={"/shop"} icon={<StoreIcon />} title="Store" />
-                <SidebarItem href={"/transfer"} icon={<TransferIcon />} title="Transfer" />
-                <SidebarItem href={"/transactions"} icon={<TransactionsIcon />} title="Transactions" />
-                <SidebarItem href={"/p2p"} icon={<P2PTransferIcon />} title="P2P Transfer" />
-            </div>
-        </aside>
-
-        {/* Main Content Area */}
-        <main className="flex-1 min-w-0 px-4 sm:px-8 pb-24 md:pb-10">
+        <main className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6 md:pb-12">
             {children}
         </main>
 

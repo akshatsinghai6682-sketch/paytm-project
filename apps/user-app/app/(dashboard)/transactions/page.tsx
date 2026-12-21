@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "../../lib/auth";
 import { TransactionsList, Activity } from "../../../components/TransactionsList";
+import { PageHeader } from "../../../components/PageHeader";
 
 async function getActivity(): Promise<Activity[]> {
     const session = await getServerSession(authOptions);
@@ -59,9 +60,7 @@ export default async function () {
     const items = await getActivity();
 
     return <div className="w-full">
-        <div className="text-3xl text-[#002970] pt-8 mb-6 font-bold">
-            Transactions
-        </div>
+        <PageHeader eyebrow="All your payments" title="Transaction" accent="history" />
         <div className="max-w-3xl">
             <TransactionsList items={items} />
         </div>

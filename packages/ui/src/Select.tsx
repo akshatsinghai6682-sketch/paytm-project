@@ -8,7 +8,7 @@ export const Select = ({ options, onSelect }: {
 }) => {
     return <select onChange={(e) => {
         onSelect(e.target.value)
-    }} className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+    }} className="block w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink-900 focus:border-ink-900 focus:outline-none focus:ring-0">
         {options.map(option => <option key={option.key} value={option.key}>{option.value}</option>)}
   </select>
 }

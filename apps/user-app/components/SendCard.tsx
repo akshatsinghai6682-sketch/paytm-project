@@ -3,23 +3,25 @@ import { Button } from "@repo/ui/button";
 import { Card } from "@repo/ui/card";
 import { TextInput } from "@repo/ui/textinput";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { p2pTransfer } from "../app/lib/actions/p2pTransfer";
 
 export function SendCard() {
     const [number, setNumber] = useState("");
     const [amount, setAmount] = useState("");
+    const router = useRouter();
 
     return <div className="w-full">
         <Card title="Send to a phone number">
-            <div className="pt-2">
+            <div>
                 <TextInput placeholder={"Phone number"} label="Number" onChange={(value) => {
                     setNumber(value.trim())
                 }} />
                 <TextInput placeholder={"Amount in ₹"} label="Amount" onChange={(value) => {
                     setAmount(value)
                 }} />
-                <div className="pt-4 flex justify-center">
+                <div className="pt-6">
                     <Button onClick={async () => {
                         const rupees = Number(amount);
                         if (!number) {
@@ -37,6 +39,7 @@ export function SendCard() {
                                 return;
                             }
                             toast.success(`₹${rupees} sent to ${number}`);
+                            router.refresh();
                         } catch (e) {
                             toast.error("Something went wrong. Try again.");
                         }

@@ -7,20 +7,11 @@ import { TextInput } from "@repo/ui/textinput";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { createOnRampTransaction } from "../app/lib/actions/createOnRamptxn";
-
-const SUPPORTED_BANKS = [{
-    name: "HDFC Bank",
-}, {
-    name: "Axis Bank",
-}, {
-    name: "State Bank of India",
-}, {
-    name: "ICICI Bank",
-}];
+import { SUPPORTED_BANKS } from "../app/lib/banks";
 
 export const AddMoney = () => {
     const router = useRouter();
-    const [provider, setProvider] = useState(SUPPORTED_BANKS[0]?.name || "HDFC Bank");
+    const [provider, setProvider] = useState(SUPPORTED_BANKS[0] || "HDFC Bank");
     const [value, setValue] = useState(0);
     const [loading, setLoading] = useState(false);
 
@@ -29,16 +20,16 @@ export const AddMoney = () => {
         <TextInput label={"Amount"} placeholder={"Amount in ₹"} onChange={(val) => {
             setValue(Number(val))
         }} />
-        <div className="py-4 text-left">
+        <div className="mb-2 pt-5 text-left text-xs font-bold uppercase tracking-[0.18em] text-ink-500">
             Bank
         </div>
         <Select onSelect={(val) => {
             setProvider(val);
-        }} options={SUPPORTED_BANKS.map(x => ({
-            key: x.name,
-            value: x.name
+        }} options={SUPPORTED_BANKS.map(name => ({
+            key: name,
+            value: name
         }))} />
-        <div className="flex justify-center pt-4">
+        <div className="pt-6">
             <Button onClick={async () => {
                 if (!value || value <= 0) {
                     toast.error("Enter an amount greater than 0");

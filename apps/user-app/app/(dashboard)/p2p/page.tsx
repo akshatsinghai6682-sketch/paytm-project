@@ -5,6 +5,7 @@ import { authOptions } from "../../lib/auth";
 import { SendCard } from "../../../components/SendCard";
 import { BalanceCard } from "../../../components/BalanceCard";
 import { Card } from "@repo/ui/card";
+import { PageHeader } from "../../../components/PageHeader";
 
 async function getP2PData() {
     const session = await getServerSession(authOptions);
@@ -62,43 +63,41 @@ export default async function () {
 
     return (
         <div className="w-full">
-            <div className="text-3xl text-[#002970] pt-8 mb-6 font-bold">
-                P2P Transfer
-            </div>
-            <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+            <PageHeader eyebrow="To any PayFlow user" title="Send" accent="money" />
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 <div>
                     <SendCard />
                 </div>
-                <div className="space-y-6">
+                <div className="space-y-5">
                     <BalanceCard amount={balance.amount} locked={balance.locked} />
                     <Card title="Recent Transfers">
                         {transfers.length === 0 ? (
-                            <div className="text-center py-8 text-slate-500 text-sm">
+                            <div className="py-10 text-center text-sm text-ink-500">
                                 No transfers yet
                             </div>
                         ) : (
-                            <div className="pt-2 divide-y divide-slate-50">
+                            <div className="divide-y divide-line">
                                 {transfers.map(t => (
-                                    <div key={t.id} className="flex justify-between items-center py-3">
+                                    <div key={t.id} className="flex items-center justify-between gap-4 py-4">
                                         <div className="flex items-center gap-3">
-                                            <div className={`h-10 w-10 rounded-full flex items-center justify-center text-sm font-bold ${
-                                                t.type === "sent" ? "bg-red-50 text-red-600" : "bg-[#e6f7fd] text-[#002970]"
+                                            <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${
+                                                t.type === "sent" ? "bg-surface text-ink-900" : "bg-brand-100 text-brand-800"
                                             }`}>
                                                 {t.type === "sent" ? "↑" : "↓"}
                                             </div>
                                             <div>
-                                                <div className="text-sm font-medium text-slate-800">
+                                                <div className="text-sm font-bold text-ink-900">
                                                     {t.type === "sent" ? `Sent to ${t.name}` : `Received from ${t.name}`}
                                                 </div>
-                                                <div className="text-slate-500 text-xs mt-0.5">
+                                                <div className="mt-0.5 text-xs text-ink-500">
                                                     {t.time.toDateString()}
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className={`font-semibold ${
-                                            t.type === "sent" ? "text-red-600" : "text-green-600"
+                                        <div className={`font-extrabold tabular-nums ${
+                                            t.type === "sent" ? "text-ink-900" : "text-brand-700"
                                         }`}>
-                                            {t.type === "sent" ? "-" : "+"} ₹ {(t.amount / 100).toLocaleString("en-IN")}
+                                            {t.type === "sent" ? "-" : "+"}₹{(t.amount / 100).toLocaleString("en-IN")}
                                         </div>
                                     </div>
                                 ))}

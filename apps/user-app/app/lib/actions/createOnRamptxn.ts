@@ -3,6 +3,7 @@
 import prisma from "@repo/db/client";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../auth";
+import { SUPPORTED_BANKS } from "../banks";
 
 import crypto from "crypto";
 
@@ -14,9 +15,14 @@ export async function createOnRampTransaction(provider: string, amount: number) 
             message: "Unauthenticated request"
         }
     }
-    if (typeof amount !== "number" || isNaN(amount) || amount <= 0) {
+    if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) {
         return {
             message: "Invalid amount"
+        }
+    }
+    if (!SUPPORTED_BANKS.includes(provider)) {
+        return {
+            message: "Unsupported bank"
         }
     }
     const token = crypto.randomUUID();
