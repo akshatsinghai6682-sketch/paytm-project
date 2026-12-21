@@ -205,9 +205,7 @@ export default function SigninPage() {
                                 onClick={() => handleQuickLogin("1111111111", "alice")}
                                 className="flex flex-col rounded-2xl border border-line px-4 py-3 text-left text-xs transition hover:border-ink-900"
                             >
-                                <span className="flex items-center justify-between font-extrabold text-ink-900">
-                                    Alice <span>₹195</span>
-                                </span>
+                                <span className="font-extrabold text-ink-900">Alice</span>
                                 <span className="mt-0.5 text-[11px] text-ink-500">1111111111</span>
                             </button>
                             <button
@@ -215,9 +213,7 @@ export default function SigninPage() {
                                 onClick={() => handleQuickLogin("2222222222", "bob")}
                                 className="flex flex-col rounded-2xl border border-line px-4 py-3 text-left text-xs transition hover:border-ink-900"
                             >
-                                <span className="flex items-center justify-between font-extrabold text-ink-900">
-                                    Bob <span>₹25</span>
-                                </span>
+                                <span className="font-extrabold text-ink-900">Bob</span>
                                 <span className="mt-0.5 text-[11px] text-ink-500">2222222222</span>
                             </button>
                         </div>
