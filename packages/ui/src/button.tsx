@@ -26,7 +26,7 @@ export const Button = ({ onClick, children, disabled }: ButtonProps) => {
       onClick={handleClick}
       type="button"
       disabled={loading || disabled}
-      className="inline-flex items-center justify-center gap-2 text-white bg-[#002970] hover:bg-[#0a3a8a] focus:outline-none focus:ring-4 focus:ring-[#00baf2]/40 font-semibold rounded-lg text-sm px-6 py-2.5 transition disabled:opacity-60 disabled:cursor-not-allowed"
+      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-ink-700 focus:outline-none focus:ring-4 focus:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {loading && (
         <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />

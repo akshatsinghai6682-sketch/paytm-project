@@ -17,17 +17,25 @@ export async function payTransaction(token: string) {
     }
 
     try {
-        await prisma.$transaction(async (tx) => {
+        const captured = await prisma.$transaction(async (tx) => {
+            // Only a Processing transaction can be captured, so a repeat call cannot credit twice
+            const updated = await tx.onRampTransaction.updateMany({
+                where: { token, userId: txn.userId, status: "Processing" },
+                data: { status: "Success" }
+            });
+            if (updated.count !== 1) {
+                return false;
+            }
             await tx.balance.upsert({
                 where: { userId: txn.userId },
                 update: { amount: { increment: txn.amount } },
                 create: { userId: txn.userId, amount: txn.amount, locked: 0 }
             });
-            await tx.onRampTransaction.update({
-                where: { token },
-                data: { status: "Success" }
-            });
+            return true;
         });
+        if (!captured) {
+            return { ok: false, message: "This payment was already completed" };
+        }
         return { ok: true, message: "Captured" };
     } catch (e) {
         console.error("Payment capture error:", e);

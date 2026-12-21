@@ -5,6 +5,7 @@ import { OnRampTransactions } from "../../../components/OnRampTransactions";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "../../lib/auth";
+import { PageHeader } from "../../../components/PageHeader";
 
 async function getBalance() {
     const session = await getServerSession(authOptions);
@@ -49,16 +50,14 @@ export default async function() {
     const transactions = await getOnRampTransactions();
 
     return <div className="w-full">
-        <div className="text-3xl text-[#002970] pt-8 mb-6 font-bold">
-            Transfer
-        </div>
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <PageHeader eyebrow="From your bank" title="Add" accent="money" />
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <div>
                 <AddMoney />
             </div>
             <div>
                 <BalanceCard amount={balance.amount} locked={balance.locked} />
-                <div className="pt-6">
+                <div className="pt-5">
                     <OnRampTransactions transactions={transactions} />
                 </div>
             </div>

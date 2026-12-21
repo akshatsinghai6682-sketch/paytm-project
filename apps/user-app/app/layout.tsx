@@ -1,7 +1,10 @@
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Providers } from "../provider";
-import { AppbarClient } from "../components/AppbarClient";
+import { Navbar } from "../components/Navbar";
 
 export const metadata: Metadata = {
   title: "PayFlow Wallet",
@@ -16,9 +19,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <Providers>
-        <body className="antialiased">
-          <div className="min-w-screen min-h-screen bg-[#f5f9fc]">
-            <AppbarClient />
+        <body className="font-sans antialiased">
+          <div className="min-w-screen min-h-screen bg-surface">
+            <Navbar />
             {children}
           </div>
         </body>

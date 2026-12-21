@@ -8,8 +8,8 @@ export function Card({
   children?: ReactNode;
 }): JSX.Element {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
-      <h1 className="text-lg font-semibold text-[#002970] border-b border-slate-100 pb-3">
+    <div className="rounded-[2rem] bg-white p-6 shadow-card sm:p-8">
+      <h1 className="border-b border-line pb-4 text-lg font-extrabold tracking-tight text-ink-900">
         {title}
       </h1>
       <div>{children}</div>

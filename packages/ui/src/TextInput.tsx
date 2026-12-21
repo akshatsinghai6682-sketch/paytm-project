@@ -9,8 +9,8 @@ export const TextInput = ({
     onChange: (value: string) => void;
     label: string;
 }) => {
-    return <div className="pt-2">
-        <label className="block mb-2 text-sm font-medium text-gray-900">{label}</label>
-        <input onChange={(e) => onChange(e.target.value)} type="text" id="first_name" className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder={placeholder} />
+    return <div className="pt-4">
+        <label className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-ink-500">{label}</label>
+        <input onChange={(e) => onChange(e.target.value)} type="text" id="first_name" className="block w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink-900 placeholder:font-normal placeholder:text-ink-500 focus:border-ink-900 focus:outline-none focus:ring-0" placeholder={placeholder} />
     </div>
 }

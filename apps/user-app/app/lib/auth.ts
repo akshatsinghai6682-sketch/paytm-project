@@ -3,6 +3,9 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
 import { decode as defaultDecode, encode as defaultEncode } from "next-auth/jwt";
 
+export const MIN_PASSWORD_LENGTH = 6;
+export const isValidPhone = (phone: string) => /^[6-9]\d{9}$/.test(phone);
+
 export const authOptions = {
     session: {
         strategy: "jwt" as const,
@@ -22,18 +25,26 @@ export const authOptions = {
           name: 'Credentials',
           credentials: {
             phone: { label: "Phone number", type: "text", placeholder: "1231231231", required: true },
-            password: { label: "Password", type: "password", required: true }
+            password: { label: "Password", type: "password", required: true },
+            mode: { label: "Mode", type: "text" },
+            name: { label: "Name", type: "text" }
           },
           async authorize(credentials: any) {
-            const hashedPassword = await bcrypt.hash(credentials.password, 10);
+            const phone = String(credentials?.phone || "").trim();
+            const password = String(credentials?.password || "");
+            const name = String(credentials?.name || "").trim();
+            if (!phone || !password) {
+                return null;
+            }
+
             const existingUser = await db.user.findFirst({
                 where: {
-                    number: credentials.phone
+                    number: phone
                 }
             });
 
             if (existingUser) {
-                const passwordValidation = await bcrypt.compare(credentials.password, existingUser.password);
+                const passwordValidation = await bcrypt.compare(password, existingUser.password);
                 if (passwordValidation) {
                     return {
                         id: existingUser.id.toString(),
@@ -44,11 +55,17 @@ export const authOptions = {
                 return null;
             }
 
+            // A new account is created only from the Create Account tab, never by a mistyped login
+            if (credentials?.mode !== "signup" || !name || !isValidPhone(phone) || password.length < MIN_PASSWORD_LENGTH) {
+                return null;
+            }
+
             try {
                 const user = await db.user.create({
                     data: {
-                        number: credentials.phone,
-                        password: hashedPassword,
+                        number: phone,
+                        name,
+                        password: await bcrypt.hash(password, 10),
                         Balance: {
                             create: {
                                 amount: 0,
@@ -74,7 +91,7 @@ export const authOptions = {
     pages: {
         signIn: '/signin',
     },
-    secret: process.env.NEXTAUTH_SECRET || process.env.JWT_SECRET || "secret",
+    secret: process.env.NEXTAUTH_SECRET || process.env.JWT_SECRET,
     callbacks: {
         async jwt({ token, user }: any) {
             if (user) {

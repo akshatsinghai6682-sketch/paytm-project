@@ -19,10 +19,10 @@ export const MobileNavItem = ({
     <Link
       href={href}
       className={`flex flex-col items-center justify-center flex-1 py-1.5 transition ${
-        selected ? "text-[#002970] font-semibold" : "text-slate-400 hover:text-slate-600"
+        selected ? "text-ink-900 font-semibold" : "text-slate-400 hover:text-slate-600"
       }`}
     >
-      <div className={`h-5 w-5 ${selected ? "text-[#00baf2]" : ""}`}>{icon}</div>
+      <div className={`h-5 w-5 ${selected ? "text-brand-600" : ""}`}>{icon}</div>
       <span className="text-[11px] mt-0.5 tracking-tight">{title}</span>
     </Link>
   );
